@@ -3,13 +3,19 @@ using UnityEngine;
 public class Script : MonoBehaviour
 {
     public float speed = 5f;
+    public float jumpForce = 7f;
+    public Transform groundCheck;
+    public LayerMask groundLayer;
 
     private Rigidbody2D rb;
+    private Animator animator;
     private float moveInput;
+    private bool isGrounded;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -20,6 +26,14 @@ public class Script : MonoBehaviour
             transform.localScale = new Vector3(1, 1, 1);
         else if(moveInput<0)
             transform.localScale = new Vector3(-1, 1, 1);   
+        
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.1f, groundLayer);
+
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        }
+        animator.SetBool("isJumping", !isGrounded);
     }
 
     void FixedUpdate()

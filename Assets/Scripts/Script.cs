@@ -32,6 +32,7 @@ public class Script : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            MusicManager.PlayJump();
         }
         animator.SetBool("isJumping", !isGrounded);
     }
@@ -40,4 +41,4 @@ public class Script : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
     }
-}   
+}

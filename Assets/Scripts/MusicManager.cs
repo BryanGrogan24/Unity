@@ -16,7 +16,8 @@ public sealed class MusicManager : MonoBehaviour
         if (!TryGetComponent(out source))
             source = gameObject.AddComponent<AudioSource>();
 
-        source.playOnAwake = false;
+        if (source.clip == null)
+            source.playOnAwake = false;
         source.spatialBlend = 0f;
     }
 
@@ -47,6 +48,6 @@ public sealed class MusicManager : MonoBehaviour
     private void Play(AudioClip clip)
     {
         if (clip != null)
-            source.PlayOneShot(clip);
+            source.PlayOneShot(clip, 0.85f);
     }
 }

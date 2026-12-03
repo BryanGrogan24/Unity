@@ -9,7 +9,10 @@ public sealed class PlayerHealth : MonoBehaviour
     [SerializeField] private float fallDeathY = -7f;
 
     public int CurrentHealth { get; private set; }
+    public int MaxHealth => maxHealth;
     public int Coins { get; private set; }
+    public int Score { get; private set; }
+    public int Falls { get; private set; }
     public event System.Action Died;
 
     private Rigidbody2D body;
@@ -37,29 +40,41 @@ public sealed class PlayerHealth : MonoBehaviour
         return true;
     }
 
-    public void CollectCoin()
+    public void CollectCoin(int points)
     {
         Coins++;
+        Score += points;
+    }
+
+    public void HitObstacle()
+    {
+        if (CurrentHealth == 0)
+            return;
+
+        CurrentHealth = 0;
+        respawnPending = true;
     }
 
     private void FixedUpdate()
     {
-        if (!respawnPending && body.position.y >= fallDeathY)
+        if (!respawnPending && body.position.y < fallDeathY)
+        {
+            Falls++;
+            ApplyChange(-1);
+            if (!respawnPending)
+            {
+                body.position = spawnPosition;
+                body.linearVelocity = Vector2.zero;
+            }
+        }
+
+        if (!respawnPending)
             return;
 
         MusicManager.PlayDeath();
-
-        body.position = spawnPosition;
         body.linearVelocity = Vector2.zero;
-        body.angularVelocity = 0f;
-        CurrentHealth = maxHealth;
-        respawnPending = false;
+        body.simulated = false;
+        enabled = false;
         Died?.Invoke();
-    }
-
-    private void OnGUI()
-    {
-        GUI.Box(new Rect(12, Screen.height - 44, 112, 32),
-            $"Vida: {CurrentHealth} / {maxHealth}");
     }
 }

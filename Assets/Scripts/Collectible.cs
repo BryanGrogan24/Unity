@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public sealed class Collectible : MonoBehaviour
 {
+    [SerializeField, Min(1)] private int points = 10;
     private bool collected;
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -13,7 +14,7 @@ public sealed class Collectible : MonoBehaviour
             return;
 
         collected = true;
-        player.CollectCoin();
+        player.CollectCoin(points);
         MusicManager.PlayCoin();
         gameObject.SetActive(false);
         Destroy(gameObject);

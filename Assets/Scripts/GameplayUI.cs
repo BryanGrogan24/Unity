@@ -18,7 +18,8 @@ public sealed class GameplayUI : MonoBehaviour
 
     private void Update()
     {
-        scoreText.SetText("{0}", player.Coins);
+        scoreText.SetText("VIDA {0}/{1}    MONEDAS {2}    PUNTOS {3}    CAÍDAS {4}",
+            player.CurrentHealth, player.MaxHealth, player.Coins, player.Score, player.Falls);
     }
 
     private void OnDestroy()
